@@ -32,7 +32,7 @@
     useXkbConfig = true;
   };
 
-  hardware.pulseaudio.enable = true;
+  services.pulseaudio.enable = true;
 
   # Bluetooth
   hardware.bluetooth.enable = false;
@@ -55,10 +55,10 @@
     with pkgs;
     [
       acpi
-      jdk23_headless
+      jdk25_headless
       ngrok
     ]
-    ++ [ inputs.agenix.packages.${system}.agenix ];
+    ++ [ inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.agenix ];
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   system.stateVersion = "22.11";

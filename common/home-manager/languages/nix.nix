@@ -5,6 +5,6 @@
     vulnix
     deadnix
     nixd
-    nixfmt-rfc-style
+    nixfmt
   ];
 }

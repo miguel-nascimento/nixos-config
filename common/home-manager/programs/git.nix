@@ -27,7 +27,7 @@
       rerere.autoUpdate = true;
 
       # Speed up status in repos with many files/worktrees
-      core.fsmonitor = pkgs.stdenv.isDarwin; # builtin daemon is macOS/Windows only
+      core.fsmonitor = pkgs.stdenv.hostPlatform.isDarwin; # builtin daemon is macOS/Windows only
       core.untrackedCache = true;
       feature.manyFiles = true;
 

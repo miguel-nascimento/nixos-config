@@ -41,10 +41,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1794848494,
+        "lastModified": 1796487797,
         "ref": "self-host-effect",
-        "rev": "f949ea49fcc682c29d25802d88a9d3765f71e11a",
-        "revCount": 13,
+        "rev": "02d548558f4122113a56ff41399e3dcc573bacc5",
+        "revCount": 14,
         "type": "git",
         "url": "ssh://git@github.com/miguel-nascimento/emissor-nfse-nacional"
       },
@@ -130,15 +130,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1794251182,
+        "lastModified": 1796442867,
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "6eb2d33d1d0c95a37ef6443c88e6c1686012ee8b",
+        "rev": "945015d13ccc171a2d58cc5dff9c0ed4331549e1",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "ref": "release-26.05",
+        "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
       }
@@ -150,15 +150,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1792800221,
+        "lastModified": 1796430948,
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "d31953cf55f9027a56e9be938daf5db8c5655663",
+        "rev": "3e25052b70811deed83a9ac706827c04d653c9d0",
         "type": "github"
       },
       "original": {
         "owner": "nix-darwin",
-        "ref": "nix-darwin-26.05",
+        "ref": "nix-darwin-26.11",
         "repo": "nix-darwin",
         "type": "github"
       }
@@ -276,15 +276,15 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1794165970,
+        "lastModified": 1796288735,
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "ac588ef1c914865dad517b337ea0eb9694a4021c",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
         "owner": "nixos",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
