@@ -12,6 +12,7 @@
     ./go2rtc.nix
     ./atuin.nix
     ./emissor-nfse.nix
+    ./torrential.nix
   ];
 
   power.clamshell = true;
