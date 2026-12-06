@@ -12,6 +12,7 @@
     ./go2rtc.nix
     ./atuin.nix
     ./emissor-nfse.nix
+    ./file-sharing.nix
     ./torrential.nix
   ];
 
