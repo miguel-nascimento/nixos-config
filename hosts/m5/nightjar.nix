@@ -3,6 +3,7 @@
   stdenvNoCC,
   fetchurl,
   _7zz,
+  makeWrapper,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -15,7 +16,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   # An APFS image, which undmg can't read
-  nativeBuildInputs = [ _7zz ];
+  nativeBuildInputs = [
+    _7zz
+    makeWrapper
+  ];
 
   sourceRoot = ".";
   unpackPhase = ''
@@ -28,6 +32,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
     mkdir -p $out/Applications
     cp -R Nightjar.app $out/Applications/
+    # Real VRR on the Mac (a port of Nonary's moonlight-qt) is off unless this
+    # is set; upstream hasn't tested it on a screen yet
+    wrapProgram $out/Applications/Nightjar.app/Contents/MacOS/nightjar \
+      --set NIGHTJAR_MAC_VRR 1
     runHook postInstall
   '';
 
