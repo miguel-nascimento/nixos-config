@@ -1,7 +1,7 @@
 # torrential (github.com/nexxeln/torrential): find a film or show, press Play, and it streams
 # while the torrent downloads. It never seeds. The engine runs here as a server: it listens on
 # every address at :47919, and only paired devices get past the pairing page. Pair one with
-# `torrential devices add` on this Mac, then open http://miguel-m4-pro:47919 on the tailnet.
+# `torrential devices add` on this Mac, then open http://miguel-m4:47919 on the tailnet.
 #
 # What `torrential get` keeps lands in torrents/ inside the Casa SMB share (file-sharing.nix):
 # other Macs open the original files in IINA, untouched (the web app re-encodes audio to AAC

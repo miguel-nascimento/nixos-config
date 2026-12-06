@@ -1,5 +1,5 @@
 # macOS file sharing (smbd) with one SMB share, "Casa": a home folder other things put theirs in
-# (torrential's downloads go to Casa/torrents). Other Macs mount smb://miguel-m4-pro/Casa and sign
+# (torrential's downloads go to Casa/torrents). Other Macs mount smb://miguel-m4/Casa (tailnet; miguel-m4-pro.local on the LAN) and sign
 # in as miguel. No guests.
 #
 # smbd needs the account's SMB password hash for that sign-in, which `pwpolicy -u miguel
