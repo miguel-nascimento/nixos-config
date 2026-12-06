@@ -1,26 +1,29 @@
 # m5: the daily laptop
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
-  # Moonlight client from Nonary's fork (VRR, PyroWave, DualSense haptics),
-  # to play on the Windows PC running Vibepollo. Only the nightlies ship a
-  # macOS build; they're unsigned, which is fine from the store (no
-  # quarantine flag). To update, bump the version and hash.
-  moonlight = pkgs.stdenvNoCC.mkDerivation rec {
-    pname = "moonlight-nonary";
-    version = "6.2.0-daily.199";
-    src = pkgs.fetchurl {
-      url = "https://github.com/Nonary/moonlight-qt/releases/download/v${version}/Moonlight-${version}.dmg";
-      sha256 = "1317f8004375c286dcd952ceca6f3eb8084e211691f8e0f942ce18e172d48283";
+  # Apps copied out of GitHub release DMGs, pinned in apps.json. To update
+  # them, run ./update-apps.sh (nix flake update can't reach these).
+  # The DMGs are APFS images, which undmg can't read. Unsigned apps are fine
+  # from the store (no quarantine flag).
+  #
+  # - moonlight: Nonary's Moonlight fork (VRR, PyroWave, DualSense haptics),
+  #   to play on the Windows PC. Only the nightlies ship a macOS build.
+  # - nightjar: the client made for the PC's Rubylight host. Mac VRR is off
+  #   by default; NIGHTJAR_MAC_VRR=1 turns it on.
+  dmgApp =
+    pname: pin:
+    pkgs.stdenvNoCC.mkDerivation {
+      inherit pname;
+      version = lib.removePrefix "v" pin.version;
+      src = pkgs.fetchurl { inherit (pin) url sha256; };
+      nativeBuildInputs = [ pkgs._7zz ];
+      unpackPhase = "7zz x -snld $src >/dev/null";
+      installPhase = ''
+        mkdir -p "$out/Applications"
+        cp -R "$(find . -maxdepth 3 -name '${pin.app}' | head -1)" "$out/Applications/"
+      '';
     };
-    # An APFS image, which undmg can't read
-    nativeBuildInputs = [ pkgs._7zz ];
-    unpackPhase = "7zz x -snld $src >/dev/null";
-    installPhase = ''
-      mkdir -p "$out/Applications"
-      cp -R "$(find . -maxdepth 3 -name Moonlight.app | head -1)" "$out/Applications/"
-    '';
-  };
 in
 {
-  environment.systemPackages = [ moonlight ];
+  environment.systemPackages = lib.mapAttrsToList dmgApp (lib.importJSON ./apps.json);
 }
