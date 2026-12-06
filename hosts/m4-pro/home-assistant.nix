@@ -37,6 +37,7 @@ let
     "bluetooth"
     "google_translate"
     "isal"
+    "lg_thinq"
     "met"
     "mqtt"
     "radio_browser"
