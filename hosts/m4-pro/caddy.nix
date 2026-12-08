@@ -70,6 +70,12 @@ let
       import tailnet
       reverse_proxy 127.0.0.1:8888
     }
+
+    # OptChat's memory server (optchat.nix)
+    memory.miguelnascimento.dev {
+      import tailnet
+      reverse_proxy 127.0.0.1:8890
+    }
   '';
 
   start = pkgs.writeShellScript "caddy" ''

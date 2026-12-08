@@ -1,6 +1,5 @@
 let
-  miguel = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF6Bo70dehaX/OYMz094D35auxz5G0rdqf/tUj6ICn4a";
-  m4-pro = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINVinCTlkCinF+KKp+5DOROqAPKF1iaEm2FMgHZQ6P+/";
+  inherit (import ./keys.nix) miguel m4-pro;
 in
 {
   "tailscale.age".publicKeys = [ miguel ];
@@ -24,6 +23,11 @@ in
     m4-pro
   ];
   "nfse-certificate-password.age".publicKeys = [
+    miguel
+    m4-pro
+  ];
+  # Bearer token of the memory server (hosts/m4-pro/optchat.nix); clients keep it in ~/.config/optchat/token
+  "optchat-token.age".publicKeys = [
     miguel
     m4-pro
   ];

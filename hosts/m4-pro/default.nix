@@ -14,6 +14,7 @@
     ./emissor-nfse.nix
     ./file-sharing.nix
     ./torrential.nix
+    ./optchat.nix
   ];
 
   power.clamshell = true;
