@@ -26,8 +26,8 @@ in
     miguel
     m4-pro
   ];
-  # Bearer token of the memory server (hosts/m4-pro/optchat.nix); clients keep it in ~/.config/optchat/token
-  "optchat-token.age".publicKeys = [
+  # Bearer token of the memory server (hosts/m4-pro/mingas-memory.nix); clients keep it in ~/.config/mingas-memory/token
+  "mingas-memory-token.age".publicKeys = [
     miguel
     m4-pro
   ];

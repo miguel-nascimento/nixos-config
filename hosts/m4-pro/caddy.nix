@@ -71,7 +71,7 @@ let
       reverse_proxy 127.0.0.1:8888
     }
 
-    # OptChat's memory server (optchat.nix)
+    # Mingas memory, the agents' memory server (mingas-memory.nix)
     memory.miguelnascimento.dev {
       import tailnet
       reverse_proxy 127.0.0.1:8890

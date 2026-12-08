@@ -14,7 +14,7 @@
     ./emissor-nfse.nix
     ./file-sharing.nix
     ./torrential.nix
-    ./optchat.nix
+    ./mingas-memory.nix
   ];
 
   power.clamshell = true;
