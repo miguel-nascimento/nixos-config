@@ -47,6 +47,7 @@
       "arc"
       "bitwarden"
       "discord"
+      "finetune"
       "ghostty"
       "granola"
       "iina"
