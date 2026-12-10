@@ -43,8 +43,11 @@ end, { desc = '[F]ile [E]xplorer' })
 -- Neotree (I could do this with require instead of cmd argh!)
 nnoremap('<leader>ft', '<cmd>Neotree position=right<cr>', { desc = '[F]ile [T]ree' })
 
--- Turn off highlighted results
-nnoremap('<leader>no', '<cmd>noh<cr>', { desc = '[N]o highlight: clear search [O]ff' })
+-- Turn off highlighted results and clear multicursors
+nnoremap('<leader>no', function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace 'nvim.multicursor', 0, -1)
+end, { desc = '[N]o highlight / clear multicursors' })
 
 -- Diagnostic keymaps
 nnoremap('<leader>e', vim.diagnostic.open_float, { desc = 'Show diagnostic [E]rror messages' })
