@@ -53,23 +53,23 @@ nnoremap('<leader>e', vim.diagnostic.open_float, { desc = 'Show diagnostic [E]rr
 -- File search keybindings are in plugins/fff.lua
 
 nnoremap('<leader>sh', function()
-  require('telescope.builtin').help_tags { hidden = true }
+  Snacks.picker.help()
 end, { desc = '[S]earch [H]elp' })
 
 nnoremap('<leader><leader>', function()
-  require('telescope.builtin').buffers { hidden = true }
+  Snacks.picker.buffers()
 end, { desc = '[ ] Find existing buffers' })
 
 nnoremap('<leader>sw', function()
-  require('telescope.builtin').grep_string { hidden = true }
+  Snacks.picker.grep_word { hidden = true }
 end, { desc = '[S]earch Current [W]ord' })
 
 nnoremap('<leader>ss', function()
-  require('telescope.builtin').lsp_document_symbols { hidden = true }
+  Snacks.picker.lsp_symbols()
 end, { desc = '[S]earch Document [S]ymbols' })
 
 -- nnoremap('<leader>sq', function()
---   require('telescope.builtin').quickfix { hidden = true }
+--   Snacks.picker.qflist()
 -- end, { desc = '[S]earch [Q]uickfix' })
 
 -- LSP keybinds
@@ -78,9 +78,13 @@ M.map_lsp_keybinds = function(buffer_number)
   nnoremap('<leader>ca', vim.lsp.buf.code_action, { desc = 'LSP: [C]ode [A]ction', buffer = buffer_number })
   nnoremap('gd', vim.lsp.buf.definition, { desc = 'LSP: [G]oto [D]efinition', buffer = buffer_number })
 
-  -- Telescope LSP keybinds --
-  nnoremap('gr', require('telescope.builtin').lsp_references, { desc = 'LSP: [G]oto [R]eferences', buffer = buffer_number })
-  nnoremap('gI', require('telescope.builtin').lsp_implementations, { desc = 'LSP: [G]oto [I]mplementation', buffer = buffer_number })
+  -- Picker LSP keybinds --
+  nnoremap('gr', function()
+    Snacks.picker.lsp_references()
+  end, { desc = 'LSP: [G]oto [R]eferences', buffer = buffer_number })
+  nnoremap('gI', function()
+    Snacks.picker.lsp_implementations()
+  end, { desc = 'LSP: [G]oto [I]mplementation', buffer = buffer_number })
   -- See `:help K` for why this keymap
   nnoremap('K', vim.lsp.buf.hover, { desc = 'LSP: Hover Documentation', buffer = buffer_number })
   nnoremap('<leader>k', vim.lsp.buf.signature_help, { desc = 'LSP: Signature Documentation', buffer = buffer_number })

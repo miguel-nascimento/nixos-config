@@ -9,8 +9,6 @@ return {
       'mason-org/mason.nvim',
       'mason-org/mason-lspconfig.nvim',
 
-      -- Install none-ls for diagnostics, code actions, and formatting
-      'nvimtools/none-ls.nvim',
       -- Install lazydev for better nvim configuration and plugin authoring via lsp configurations
       {
         'folke/lazydev.nvim',
@@ -20,6 +18,7 @@ return {
             -- See the configuration section for more details
             -- Load luvit types when the `vim.uv` word is found
             { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
+            { path = 'snacks.nvim', words = { 'Snacks' } },
           },
         },
       },
@@ -28,7 +27,6 @@ return {
       'folke/neoconf.nvim',
       -- Progress/Status update for LSP
       { 'j-hui/fidget.nvim', opts = {} },
-      'pmizio/typescript-tools.nvim',
     },
     config = function()
       local map_lsp_keybinds = require('user.keymaps').map_lsp_keybinds -- Has to load keymaps before pluginslsp
@@ -88,6 +86,7 @@ return {
           'tailwindcss',
           'rust_analyzer',
           'basedpyright',
+          'vtsls',
         },
         automatic_enable = false,
       }
@@ -149,16 +148,23 @@ return {
       })
       vim.lsp.enable 'tsc'
 
-      -- typescript-tools uses its own setup for TypeScript 5 and 6.
-      require('typescript-tools').setup {
-        on_attach = on_attach,
+      -- vtsls handles TypeScript 5 and 6; tsc (--lsp) handles TypeScript 7+.
+      local vtsls_root_dir = vim.lsp.config.vtsls and vim.lsp.config.vtsls.root_dir
+      vim.lsp.config('vtsls', {
         capabilities = capabilities,
+        on_attach = on_attach,
         root_dir = function(bufnr, on_dir)
-          if not native_typescript_root(bufnr) then
-            on_dir(require('typescript-tools.utils').get_root_dir(bufnr))
+          if native_typescript_root(bufnr) then
+            return
+          end
+          if vtsls_root_dir then
+            vtsls_root_dir(bufnr, on_dir)
+          else
+            on_dir(vim.fs.root(bufnr, { 'tsconfig.json', 'jsconfig.json', 'package.json', '.git' }) or vim.fn.getcwd())
           end
         end,
-      }
+      })
+      vim.lsp.enable 'vtsls'
     end,
   },
   {
