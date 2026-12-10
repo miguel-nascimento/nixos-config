@@ -20,16 +20,21 @@
 
       # Worktree configuration
       fetch.prune = true; # Automatically prune deleted remote branches
+      fetch.negotiationAlgorithm = "skipping"; # Faster fetch negotiation on large monorepos
+      fetch.writeCommitGraph = true;
       worktree.guessRemote = true; # Auto-setup tracking for new worktrees
 
       # Rerere configuration
       rerere.enabled = true;
       rerere.autoUpdate = true;
 
-      # Speed up status in repos with many files/worktrees
+      # Speed up status & checkout in repos with many files/worktrees
       core.fsmonitor = pkgs.stdenv.hostPlatform.isDarwin; # builtin daemon is macOS/Windows only
       core.untrackedCache = true;
+      core.multiPackIndex = true;
       feature.manyFiles = true;
+      checkout.workers = 6; # Matches 6 P-cores; higher values contend on macOS APFS dir locks
+      checkout.thresholdForParallelism = 100;
 
       gpg.ssh.allowedSignersFile = "~/.config/git/allowed_signers";
     };
