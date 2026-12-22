@@ -44,8 +44,8 @@
     enable = true;
     onActivation.cleanup = "none";
     casks = [
-      "arc"
       "bitwarden"
+      "cra"
       "discord"
       "finetune"
       "ghostty"
