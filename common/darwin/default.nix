@@ -47,7 +47,6 @@
       "bitwarden"
       "cra"
       "discord"
-      "finetune"
       "ghostty"
       "granola"
       "iina"
@@ -59,6 +58,7 @@
       "tailscale-app"
       "transmission"
       "jordanbaird-ice"
+      "zoom"
     ];
   };
 
