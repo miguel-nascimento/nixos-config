@@ -35,12 +35,14 @@ let
     "analytics"
     "backup"
     "bluetooth"
+    "command_line"
     "google_translate"
     "isal"
     "lg_thinq"
     "met"
     "mqtt"
     "radio_browser"
+    "samsungtv" # includes getmac and the rest of the discovery flow
     "shopping_list"
     "sun"
     "switch_as_x"
@@ -108,6 +110,39 @@ let
     "automation ui" = "!include automations.yaml";
     "scene ui" = "!include scenes.yaml";
     "script ui" = "!include scripts.yaml";
+
+    command_line = [
+      {
+        sensor = {
+          name = "M4 Disco livre";
+          unique_id = "m4_data_volume_free";
+          command = ''/bin/df -k /System/Volumes/Data | /usr/bin/awk 'NR == 2 && $4 ~ /^[0-9]+$/ {printf "%.1f\n", $4 / 1048576; ok=1} END {exit !ok}' '';
+          unit_of_measurement = "GiB";
+          device_class = "data_size";
+          state_class = "measurement";
+          scan_interval = 300;
+        };
+      }
+    ];
+    lovelace.dashboards.m4-disco = {
+      mode = "yaml";
+      title = "M4";
+      icon = "mdi:harddisk";
+      show_in_sidebar = true;
+      filename = toString (
+        pkgs.writeText "m4-disco.yaml" ''
+          views:
+            - title: M4
+              cards:
+                - type: sensor
+                  entity: sensor.m4_disco_livre
+                  name: Espaço livre no M4
+                  graph: line
+                  hours_to_show: 24
+        ''
+      );
+    };
+
     # Adaptive Lighting with its defaults: the spots follow the sun, white
     # and full by day, ramping to warm and dim towards solar midnight. A
     # color set by hand wins until the spot is turned off. Its switches are
@@ -210,6 +245,7 @@ in
         pkgs.rsync
         pkgs.coreutils
         pkgs.age
+        pkgs.jq
       ]
       + ":/usr/bin:/bin";
     StartInterval = 3600;
