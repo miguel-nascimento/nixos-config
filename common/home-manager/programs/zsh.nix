@@ -87,6 +87,11 @@
       export NIXPKGS_ALLOW_UNFREE=1
     '';
 
+    # OrbStack command-line tools and completions, where it's installed
+    profileExtra = ''
+      source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+    '';
+
     shellAliases = {
       ls = "eza";
       cat = "bat";
