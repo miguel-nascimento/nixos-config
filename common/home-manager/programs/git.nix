@@ -33,7 +33,7 @@
       core.untrackedCache = true;
       core.multiPackIndex = true;
       feature.manyFiles = true;
-      checkout.workers = 6; # Matches 6 P-cores; higher values contend on macOS APFS dir locks
+      checkout.workers = 0; # 0 = one worker per logical core
       checkout.thresholdForParallelism = 100;
 
       gpg.ssh.allowedSignersFile = "~/.config/git/allowed_signers";
